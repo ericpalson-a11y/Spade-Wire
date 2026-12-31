@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Shallow shoal sunlit wave crests -->
+    <path
+        android:strokeColor="#BCE9F5"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M9,18 Q14,14 19,18 T29,18 T39,18" />
+    <path
+        android:strokeColor="#9FD7E8"
+        android:strokeWidth="2.1"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M11,27 Q16,23.5 21,27 T31,27 T38,26.5" />
+    <path
+        android:strokeColor="#D5F4FC"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M16,34.5 Q21,32 26,34.5 T35,34.5" />
+</vector>

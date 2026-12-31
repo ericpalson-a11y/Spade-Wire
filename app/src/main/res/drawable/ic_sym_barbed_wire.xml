@@ -1,0 +1,41 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Wooden cheval-de-frise X-stakes (shadow + timber) -->
+    <path
+        android:strokeColor="#2A1D13"
+        android:strokeWidth="3.8"
+        android:strokeLineCap="round"
+        android:pathData="M9,16 L19,32 M19,16 L9,32 M29,16 L39,32 M39,16 L29,32" />
+    <path
+        android:strokeColor="#8A633E"
+        android:strokeWidth="2.1"
+        android:strokeLineCap="round"
+        android:pathData="M9,16 L19,32 M19,16 L9,32 M29,16 L39,32 M39,16 L29,32" />
+    <!-- Center crossbeam -->
+    <path
+        android:strokeColor="#3A281A"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M7,24 L41,24" />
+    <!-- Coiled concertina barbed wire loops (dark iron base) -->
+    <path
+        android:strokeColor="#1D1917"
+        android:strokeWidth="2.4"
+        android:fillColor="#00000000"
+        android:pathData="M10,24 C10,16 20,16 20,24 C20,32 10,32 10,24 Z M19,24 C19,15 29,15 29,24 C29,33 19,33 19,24 Z M28,24 C28,16 38,16 38,24 C38,32 28,32 28,24 Z" />
+    <!-- Metallic wire specular highlight -->
+    <path
+        android:strokeColor="#E2CBB2"
+        android:strokeWidth="1.1"
+        android:fillColor="#00000000"
+        android:pathData="M10.4,23.5 C10.4,16.5 19.6,16.5 19.6,23.5 C19.6,31.5 10.4,31.5 10.4,23.5 Z M19.4,23.5 C19.4,15.5 28.6,15.5 28.6,23.5 C28.6,32.5 19.4,32.5 19.4,23.5 Z M28.4,23.5 C28.4,16.5 37.6,16.5 37.6,23.5 C37.6,31.5 28.4,31.5 28.4,23.5 Z" />
+    <!-- Sharp wire barbs -->
+    <path
+        android:strokeColor="#F3E9D6"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M14,17 L16,20 M16,17 L14,20 M23,16 L25,19 M25,16 L23,19 M32,17 L34,20 M34,17 L32,20 M14,29 L16,32 M23,30 L25,33 M32,29 L34,32" />
+</vector>

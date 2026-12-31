@@ -1,0 +1,42 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- High-contrast scorched blast smudge behind dead trunks -->
+    <path
+        android:fillColor="#7A6D5E"
+        android:pathData="M24,13 A14,11 0 1,1 23.99,13 Z" />
+    <!-- Stark bone-white outer splintered wood highlight halo for instant readability -->
+    <path
+        android:strokeColor="#F4ECE0"
+        android:strokeWidth="4.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M15,38 L17.5,12 M17,22 L9.5,16.5 M17.2,18 L24.5,12.5 M31.5,38 L29.5,15 M30,24.5 L38.5,19 M29.8,21 L23.5,16.5 M10,33.5 L37.5,30" />
+    <!-- Bold jet-charcoal shattered tree trunks & jagged crooked dead branches -->
+    <path
+        android:strokeColor="#18130F"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M15,38 L17.5,12 M31.5,38 L29.5,15" />
+    <path
+        android:strokeColor="#18130F"
+        android:strokeWidth="2.1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M17,22 L9.5,16.5 M17.2,18 L24.5,12.5 M16.5,27 L11,25 M30,24.5 L38.5,19 M29.8,21 L23.5,16.5 M30.6,29 L37,26.5" />
+    <!-- Fallen charred splintered log across foreground -->
+    <path
+        android:strokeColor="#18130F"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M10,33.5 L37.5,30" />
+    <!-- Exposed jagged roots -->
+    <path
+        android:strokeColor="#18130F"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M15,37.5 L11,40 M15,37.5 L19,40 M31.5,37.5 L27.5,40 M31.5,37.5 L35.5,40" />
+</vector>

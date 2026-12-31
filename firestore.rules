@@ -1,0 +1,112 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidSavedGame(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 80 &&
+        data.summaryLine is string && data.summaryLine.size() <= 160 &&
+        data.mode in ['SOLO_VS_AI', 'PASS_AND_PLAY_1V1', 'TEAM_2V2_COOP'] &&
+        data.scenario in ['STANDARD_ATTRITION', 'DOWNED_AIRMAN', 'RETRIEVING_WOUNDED', 'ENDLESS_RAIN', 'SPANISH_FLU', 'SECTOR_HQ', 'GAS_WARFARE'] &&
+        (!('activeScenarios' in data) || (data.activeScenarios is list && data.activeScenarios.size() <= 6)) &&
+        (!('prevailingWindDirection' in data) || (data.prevailingWindDirection is int && data.prevailingWindDirection >= 1 && data.prevailingWindDirection <= 6)) &&
+        (!('gasClouds' in data) || (data.gasClouds is list && data.gasClouds.size() <= 12)) &&
+        data.day is int && data.day >= 1 && data.day <= 3 &&
+        data.cycleIndex is int && data.cycleIndex >= 0 && data.cycleIndex <= 17 &&
+        data.phase in ['OCCUPATION', 'CONSTRUCTION', 'ACTION', 'REDEPLOYMENT'] &&
+        data.activeOrderSlot is int && data.activeOrderSlot >= 0 && data.activeOrderSlot <= 3 &&
+        data.remainingMp is int && data.remainingMp >= 0 && data.remainingMp <= 12 &&
+        data.remainingExcavations is int && data.remainingExcavations >= 0 && data.remainingExcavations <= 6 &&
+        data.turnOrderIndices is list && data.turnOrderIndices.size() >= 2 && data.turnOrderIndices.size() <= 4 &&
+        data.turnOrderIndices[0] is int &&
+        data.players is list && data.players.size() >= 2 && data.players.size() <= 4 &&
+        data.players[0] is map &&
+        data.modifiedTiles is list && data.modifiedTiles.size() <= 271 &&
+        (data.modifiedTiles.size() == 0 || data.modifiedTiles[0] is map) &&
+        data.units is list && data.units.size() <= 24 &&
+        (data.units.size() == 0 || data.units[0] is map) &&
+        data.flares is list && data.flares.size() <= 12 &&
+        (data.flares.size() == 0 || data.flares[0] is map) &&
+        data.teamPools is list && data.teamPools.size() == 2 &&
+        data.teamPools[0] is map &&
+        data.artilleryFiredTeams is list && data.artilleryFiredTeams.size() <= 2 &&
+        (data.artilleryFiredTeams.size() == 0 || data.artilleryFiredTeams[0] is int) &&
+        data.wreckageRecovered is bool &&
+        data.hasWreckageHex is bool &&
+        (!('wreckageQ' in data) || (data.wreckageQ is int && data.wreckageQ >= -9 && data.wreckageQ <= 9)) &&
+        (!('wreckageR' in data) || (data.wreckageR is int && data.wreckageR >= -9 && data.wreckageR <= 9)) &&
+        data.woundedTokens is list && data.woundedTokens.size() <= 2 &&
+        (data.woundedTokens.size() == 0 || data.woundedTokens[0] is map) &&
+        data.pendingWoundedPlacementTeams is list && data.pendingWoundedPlacementTeams.size() <= 2 &&
+        (data.pendingWoundedPlacementTeams.size() == 0 || data.pendingWoundedPlacementTeams[0] is int) &&
+        data.truceActive is bool &&
+        data.gameOver is bool &&
+        data.gameOverReason is string && data.gameOverReason.size() <= 200 &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/savedGames/{saveId} {
+      allow get: if isOwner(userId) && isValidId(saveId);
+      allow list: if isOwner(userId);
+      allow delete: if isOwner(userId) && isValidId(saveId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(saveId) &&
+        incoming().keys().hasAll([
+          'title', 'summaryLine', 'mode', 'scenario', 'day', 'cycleIndex', 'phase',
+          'activeOrderSlot', 'remainingMp', 'remainingExcavations', 'turnOrderIndices',
+          'players', 'modifiedTiles', 'units', 'flares', 'teamPools', 'artilleryFiredTeams',
+          'wreckageRecovered', 'hasWreckageHex', 'woundedTokens', 'pendingWoundedPlacementTeams',
+          'truceActive', 'gameOver', 'gameOverReason', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'title', 'summaryLine', 'mode', 'scenario', 'activeScenarios', 'prevailingWindDirection',
+          'gasClouds', 'day', 'cycleIndex', 'phase',
+          'activeOrderSlot', 'remainingMp', 'remainingExcavations', 'turnOrderIndices',
+          'players', 'modifiedTiles', 'units', 'flares', 'teamPools', 'artilleryFiredTeams',
+          'wreckageRecovered', 'hasWreckageHex', 'wreckageQ', 'wreckageR', 'woundedTokens',
+          'pendingWoundedPlacementTeams', 'truceActive', 'gameOver', 'gameOverReason',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidSavedGame(incoming());
+
+      allow update: if isOwner(userId) &&
+        isValidId(saveId) &&
+        isValidSavedGame(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'summaryLine', 'mode', 'scenario', 'activeScenarios', 'prevailingWindDirection',
+          'gasClouds', 'day', 'cycleIndex', 'phase',
+          'activeOrderSlot', 'remainingMp', 'remainingExcavations', 'turnOrderIndices',
+          'players', 'modifiedTiles', 'units', 'flares', 'teamPools', 'artilleryFiredTeams',
+          'wreckageRecovered', 'hasWreckageHex', 'wreckageQ', 'wreckageR', 'woundedTokens',
+          'pendingWoundedPlacementTeams', 'truceActive', 'gameOver', 'gameOverReason',
+          'updatedAt'
+        ]);
+    }
+  }
+}

@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Deep river swells -->
+    <path
+        android:strokeColor="#5A94B0"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M8,17 Q14,13 20,17 T32,17 T40,17" />
+    <path
+        android:strokeColor="#487C96"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M10,26.5 Q16,22.5 22,26.5 T34,26.5 T39,26" />
+    <path
+        android:strokeColor="#6EA8C4"
+        android:strokeWidth="1.7"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M14,35 Q20,32 26,35 T36,35" />
+</vector>

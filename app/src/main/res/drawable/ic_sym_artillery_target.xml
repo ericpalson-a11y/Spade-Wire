@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Translucent crimson target zone -->
+    <path
+        android:fillColor="#44C94A38"
+        android:pathData="M24,7 A17,17 0 1,1 23.99,7 Z" />
+    <!-- Outer & inner optical rangefinder rings -->
+    <path
+        android:strokeColor="#E04E3A"
+        android:strokeWidth="2.8"
+        android:fillColor="#00000000"
+        android:pathData="M24,7 A17,17 0 1,1 23.99,7 Z" />
+    <path
+        android:strokeColor="#F3E9D6"
+        android:strokeWidth="1.6"
+        android:fillColor="#00000000"
+        android:pathData="M24,14.5 A9.5,9.5 0 1,1 23.99,14.5 Z" />
+    <!-- Cardinal range crosshair ticks -->
+    <path
+        android:strokeColor="#F3E9D6"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M2,24 L16,24 M32,24 L46,24 M24,2 L24,16 M24,32 L24,46" />
+    <!-- Fine center point -->
+    <path
+        android:fillColor="#F0C665"
+        android:pathData="M24,22 A2,2 0 1,1 23.99,22 Z" />
+</vector>

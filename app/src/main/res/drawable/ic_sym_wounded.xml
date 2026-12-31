@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Ivory medic medallion -->
+    <path
+        android:fillColor="#F5EFE2"
+        android:strokeColor="#2C2219"
+        android:strokeWidth="2.0"
+        android:pathData="M24,6 A18,18 0 1,1 23.99,6 Z" />
+    <!-- Bold Crimson Geneva Cross -->
+    <path
+        android:fillColor="#C93A2B"
+        android:pathData="M20.2,13 L27.8,13 L27.8,20.2 L35,20.2 L35,27.8 L27.8,27.8 L27.8,35 L20.2,35 L20.2,27.8 L13,27.8 L13,20.2 L20.2,20.2 Z" />
+</vector>

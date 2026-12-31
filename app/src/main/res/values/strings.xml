@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Spade &amp; Wire</string>
+    <string name="app_subtitle">A Tactical Game of Western Front Trench Warfare</string>
+    <string name="field_manual">Field Manual</string>
+    <string name="new_operation">New Operation</string>
+    <string name="resume_operation">Resume Battle</string>
+    <string name="start_battle">Deploy to Sector</string>
+    <string name="end_turn">End Turn</string>
+    <string name="propose_truce">Truce</string>
+    <string name="propose_armistice">Armistice</string>
+    <string name="zoom_in_desc">Zoom in map</string>
+    <string name="zoom_out_desc">Zoom out map</string>
+    <string name="fit_board_desc">Fit entire 271-hex board</string>
+    <string name="field_manual_desc">Open Official Field Manual</string>
+    <string name="combat_log_desc">View battle dispatch log</string>
+    <string name="save_game_desc">Save current battle to cloud</string>
+    <string name="sign_out_desc">Sign out</string>
+    <string name="back_desc">Navigate back</string>
+</resources>

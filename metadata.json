@@ -1,0 +1,6 @@
+{
+  "name": "Spade & Wire",
+  "description": "A tactical hexagonal board game of Western Front trench warfare for 2 to 4 players, featuring sapper excavation, trench geometry, artillery windage and drift, flares, 5 scenarios, and a 7-sector regional campaign.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

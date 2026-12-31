@@ -1,0 +1,131 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+
+    <!-- Deep woodland undergrowth shadow base -->
+    <path
+        android:fillColor="#182B13"
+        android:pathData="M0,0 H64 V64 H0 Z" />
+
+    <!-- Mottled mossy forest floor & deep canopy crevices -->
+    <path
+        android:fillColor="#223B1B"
+        android:pathData="M6,10 L14,5 L24,9 L33,4 L45,7 L57,12 L61,25 L56,38 L60,51 L48,59 L35,56 L22,60 L10,54 L5,41 L8,26 Z" />
+
+    <!-- Subtle dark timber boughs glimpsed between dense foliage clusters -->
+    <path
+        android:strokeColor="#3A2B1D"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M29,34 L21,26 M32,33 L42,27 M30,36 L34,47 M19,44 L26,39" />
+
+    <!-- Cast shadow beneath upper tree crowns -->
+    <path
+        android:fillColor="#13240F"
+        android:pathData="M18,24 L23,19 L30,21 L36,16 L43,19 L49,17 L53,24 L56,31 L52,39 L55,46 L48,53 L40,51 L33,56 L24,53 L16,55 L11,48 L14,40 L9,32 L13,25 Z" />
+
+    <!-- Outer lower leafy boughs (deep forest green, serrated organic leaf edges) -->
+    <!-- Top-left leafy bough -->
+    <path
+        android:fillColor="#2B4E21"
+        android:pathData="M4,18 L7,13 L11,14 L14,9 L19,11 L23,7 L27,11 L29,16 L26,21 L28,26 L23,30 L17,29 L12,32 L7,28 L4,23 Z" />
+    <!-- Top-right leafy bough -->
+    <path
+        android:fillColor="#2E5423"
+        android:pathData="M34,8 L39,5 L44,8 L49,6 L54,10 L59,13 L58,19 L61,24 L57,29 L51,31 L46,28 L40,30 L35,25 L33,19 L35,14 Z" />
+    <!-- Bottom-left leafy bough -->
+    <path
+        android:fillColor="#294B1F"
+        android:pathData="M5,39 L9,34 L15,35 L20,33 L25,37 L27,43 L25,50 L29,55 L23,59 L16,57 L11,59 L6,54 L4,47 Z" />
+    <!-- Bottom-right leafy bough -->
+    <path
+        android:fillColor="#2C5021"
+        android:pathData="M37,38 L43,35 L49,36 L55,34 L59,39 L61,46 L58,53 L53,58 L46,57 L40,59 L35,54 L34,47 L36,42 Z" />
+
+    <!-- Mid-canopy overlapping serrated foliage clusters -->
+    <!-- Upper-left oak cluster -->
+    <path
+        android:fillColor="#3A662B"
+        android:pathData="M8,20 L11,15 L15,16 L18,12 L22,14 L26,13 L28,18 L26,23 L22,26 L17,28 L12,26 L9,24 Z" />
+    <!-- Upper-right beech cluster -->
+    <path
+        android:fillColor="#3F6E2E"
+        android:pathData="M36,15 L40,11 L44,12 L48,9 L52,13 L56,15 L55,20 L57,24 L52,27 L47,26 L43,28 L38,24 L36,20 Z" />
+    <!-- Lower-left thicket cluster -->
+    <path
+        android:fillColor="#376228"
+        android:pathData="M9,42 L13,38 L18,39 L22,37 L25,42 L24,47 L26,51 L21,55 L15,54 L11,52 L8,47 Z" />
+    <!-- Lower-right thicket cluster -->
+    <path
+        android:fillColor="#3D6B2D"
+        android:pathData="M38,41 L43,38 L48,40 L52,38 L56,42 L57,48 L53,53 L48,54 L43,55 L38,51 L37,46 Z" />
+
+    <!-- Central dominant multi-lobed tree crown shadow + base -->
+    <path
+        android:fillColor="#1A3214"
+        android:pathData="M21,29 L24,23 L30,22 L35,19 L41,22 L45,27 L46,34 L43,40 L37,44 L30,45 L24,42 L20,36 Z" />
+    <path
+        android:fillColor="#447531"
+        android:pathData="M19,27 L23,21 L28,22 L32,17 L37,20 L42,19 L45,24 L44,30 L46,35 L41,39 L36,40 L31,42 L25,39 L21,37 L18,32 Z" />
+
+    <!-- Rich olive-green secondary leafy tufts across all crowns -->
+    <path
+        android:fillColor="#54883A"
+        android:pathData="M21,25 L24,21 L27,23 L31,19 L34,22 L38,21 L41,25 L39,29 L41,33 L36,36 L32,35 L28,37 L24,34 L21,30 Z" />
+    <path
+        android:fillColor="#4E8036"
+        android:pathData="M11,19 L14,16 L17,17 L20,14 L23,17 L21,21 L23,24 L18,25 L14,24 L11,22 Z" />
+    <path
+        android:fillColor="#528638"
+        android:pathData="M40,14 L44,12 L47,14 L51,13 L53,17 L51,21 L53,23 L48,24 L44,23 L40,21 L39,17 Z" />
+    <path
+        android:fillColor="#4C7D34"
+        android:pathData="M12,42 L15,39 L19,41 L22,40 L23,44 L21,48 L22,51 L17,52 L13,50 L11,46 Z" />
+    <path
+        android:fillColor="#538639"
+        android:pathData="M41,42 L45,40 L49,42 L53,41 L54,46 L52,50 L47,51 L43,50 L40,47 Z" />
+    <!-- Extra peripheral leafy sprays near top/bottom/side edges -->
+    <path
+        android:fillColor="#477832"
+        android:pathData="M26,8 L30,5 L34,8 L37,7 L36,12 L32,14 L27,13 L25,10 Z" />
+    <path
+        android:fillColor="#497B33"
+        android:pathData="M27,51 L31,48 L35,50 L39,49 L40,54 L36,58 L31,57 L26,55 Z" />
+    <path
+        android:fillColor="#457530"
+        android:pathData="M6,29 L10,27 L14,29 L15,34 L12,37 L7,36 L5,32 Z" />
+    <path
+        android:fillColor="#487A33"
+        android:pathData="M49,29 L54,27 L58,30 L59,35 L55,38 L50,37 L48,33 Z" />
+
+    <!-- Individual sunlit leaf sprigs & serrated foliage highlights (top-left directional sunlight) -->
+    <path
+        android:fillColor="#6FA146"
+        android:pathData="M24,23 L27,20 L29,22 L32,20 L34,23 L31,26 L28,25 L25,27 L23,25 Z M34,26 L37,24 L39,27 L37,30 L34,29 Z M25,30 L28,28 L31,31 L29,34 L25,33 Z" />
+    <path
+        android:fillColor="#6B9C43"
+        android:pathData="M13,17 L16,15 L19,17 L18,20 L15,21 L12,19 Z M43,14 L46,12 L49,15 L47,18 L43,17 Z M14,41 L17,39 L20,42 L18,45 L14,44 Z M44,42 L47,40 L50,43 L48,46 L44,45 Z" />
+    <path
+        android:fillColor="#679740"
+        android:pathData="M28,8 L31,6 L33,9 L31,11 L28,10 Z M29,51 L33,49 L35,52 L32,54 L29,53 Z M8,30 L11,29 L13,32 L10,34 L7,32 Z M51,30 L55,29 L56,33 L53,35 L50,33 Z" />
+
+    <!-- Bright sun-dappled crown leaf tips (fine individual leaf clusters) -->
+    <path
+        android:fillColor="#8EC05C"
+        android:pathData="M26,21 L28,19.5 L29.5,21.5 L27.5,23 Z M31,21.5 L33,20.5 L34,22.5 L32,23.5 Z M24,25.5 L26,24.5 L27,26.5 L25,27.5 Z M35.5,25.5 L37.5,24.5 L38.5,26.5 L36.5,27.5 Z M27.5,29.5 L29.5,28.5 L30.5,30.5 L28.5,31.5 Z" />
+    <path
+        android:fillColor="#88BA57"
+        android:pathData="M14.5,16.5 L16.5,15.5 L17.5,17.5 L15.5,18.5 Z M44.5,13.5 L46.5,12.5 L47.5,14.5 L45.5,15.5 Z M48.5,16.5 L50.5,15.5 L51.5,17.5 L49.5,18.5 Z M15.5,41 L17.5,40 L18.5,42 L16.5,43 Z M45.5,42 L47.5,41 L48.5,43 L46.5,44 Z M29.5,7.5 L31.5,6.8 L32,8.8 L30,9.5 Z M31,50.5 L33,49.8 L33.8,51.8 L31.8,52.5 Z M52.5,30.5 L54.5,29.8 L55.2,31.8 L53.2,32.5 Z" />
+
+    <!-- Crisp bright leaf-tip flecks for fine organic woodland texture -->
+    <path
+        android:fillColor="#A9D472"
+        android:pathData="M27,20.5 A1,1 0 1,1 26.99,20.5 Z M32,21.5 A0.9,0.9 0 1,1 31.99,21.5 Z M15.5,16.8 A0.9,0.9 0 1,1 15.49,16.8 Z M45.5,13.8 A0.9,0.9 0 1,1 45.49,13.8 Z M16.5,41.2 A0.85,0.85 0 1,1 16.49,41.2 Z M46.5,42.2 A0.85,0.85 0 1,1 46.49,42.2 Z M30.5,8 A0.8,0.8 0 1,1 30.49,8 Z M32,51 A0.8,0.8 0 1,1 31.99,51 Z" />
+
+    <!-- Deep interior shadow pockets between leaf clusters for 3D depth -->
+    <path
+        android:fillColor="#162911"
+        android:pathData="M29,26.5 L32,25.5 L33,28 L30,29 Z M20,23 L22,22 L22.5,24.5 L20.5,25 Z M41,20 L43.5,19.5 L44,22 L41.5,22.5 Z M21,36 L24,35.5 L24.5,38 L21.5,38.5 Z M42,37 L45,36.5 L45.5,39 L42.5,39.5 Z M34,37.5 L37,37 L37.5,39.5 L34.5,40 Z M16,30 L18.5,29.5 L19,32 L16.5,32.5 Z M47,26.5 L49.5,26 L50,28.5 L47.5,29 Z" />
+</vector>

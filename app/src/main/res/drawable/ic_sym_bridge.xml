@@ -1,0 +1,37 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Bridge shadow cast on deep water -->
+    <path
+        android:fillColor="#0B1922"
+        android:fillAlpha="0.65"
+        android:pathData="M5,18 L43,18 L43,36 L5,36 Z" />
+    <!-- Wooden timber roadway deck -->
+    <path
+        android:fillColor="#A68C68"
+        android:pathData="M5,15 L43,15 L43,33 L5,33 Z" />
+    <!-- Individual timber plank seams -->
+    <path
+        android:strokeColor="#665038"
+        android:strokeWidth="1.2"
+        android:pathData="M11,15 L11,33 M17,15 L17,33 M23,15 L23,33 M29,15 L29,33 M35,15 L35,33 M41,15 L41,33" />
+    <!-- Stone bridge parapet walls (top sunlit, bottom shaded) -->
+    <path
+        android:fillColor="#DDD4C6"
+        android:strokeColor="#4A4036"
+        android:strokeWidth="1.0"
+        android:pathData="M4,12.5 L44,12.5 L44,16.5 L4,16.5 Z" />
+    <path
+        android:fillColor="#9A8F80"
+        android:strokeColor="#3A3128"
+        android:strokeWidth="1.0"
+        android:pathData="M4,31.5 L44,31.5 L44,35.5 L4,35.5 Z" />
+    <!-- Corner stone buttress piers -->
+    <path
+        android:fillColor="#EFE8DC"
+        android:strokeColor="#3A3128"
+        android:strokeWidth="1.0"
+        android:pathData="M4,11 L9,11 L9,17.5 L4,17.5 Z M39,11 L44,11 L44,17.5 L39,17.5 Z M4,30.5 L9,30.5 L9,37 L4,37 Z M39,30.5 L44,30.5 L44,37 L39,37 Z" />
+</vector>

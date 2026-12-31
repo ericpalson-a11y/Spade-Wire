@@ -1,0 +1,73 @@
+{
+  "entities": {
+    "SavedGame": {
+      "title": "SavedGame",
+      "description": "A cloud-saved Entrenched tactical tabletop battle snapshot belonging to a signed-in commander.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "User-facing save slot title (1..80 chars)" },
+        "summaryLine": { "type": "string", "description": "Short tactical summary shown in the load list (0..160 chars)" },
+        "mode": { "type": "string", "enum": ["SOLO_VS_AI", "PASS_AND_PLAY_1V1", "TEAM_2V2_COOP"] },
+        "scenario": { "type": "string", "enum": ["STANDARD_ATTRITION", "DOWNED_AIRMAN", "RETRIEVING_WOUNDED"] },
+        "day": { "type": "integer", "description": "Current battle day (1..3)" },
+        "cycleIndex": { "type": "integer", "description": "Zero-indexed 4-hour cycle (0..17)" },
+        "phase": { "type": "string", "enum": ["OCCUPATION", "CONSTRUCTION", "ACTION", "REDEPLOYMENT"] },
+        "activeOrderSlot": { "type": "integer", "description": "Active turn order slot (0..3)" },
+        "remainingMp": { "type": "integer", "description": "Remaining movement points (0..12)" },
+        "remainingExcavations": { "type": "integer", "description": "Remaining sapper excavations (0..6)" },
+        "turnOrderIndices": { "type": "array", "description": "Player turn order indices (2..4 ints)" },
+        "players": { "type": "array", "description": "Player configurations (2..4 maps)" },
+        "modifiedTiles": { "type": "array", "description": "Non-default terrain, wire, strategic, or construction tiles (0..271 maps)" },
+        "units": { "type": "array", "description": "All living squad dice and snipers (0..24 maps)" },
+        "flares": { "type": "array", "description": "Active drifting flare tokens (0..12 maps)" },
+        "teamPools": { "type": "array", "description": "Artillery, flare, and scenario VP pools for Team A and Team B (2 maps)" },
+        "artilleryFiredTeams": { "type": "array", "description": "Team IDs that fired artillery this cycle (0..2 ints)" },
+        "wreckageRecovered": { "type": "boolean" },
+        "hasWreckageHex": { "type": "boolean" },
+        "wreckageQ": { "type": "integer" },
+        "wreckageR": { "type": "integer" },
+        "woundedTokens": { "type": "array", "description": "Scenario 2 wounded soldier tokens (0..2 maps)" },
+        "pendingWoundedPlacementTeams": { "type": "array", "description": "Teams awaiting wounded placement (0..2 ints)" },
+        "truceActive": { "type": "boolean" },
+        "gameOver": { "type": "boolean" },
+        "gameOverReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "title",
+        "summaryLine",
+        "mode",
+        "scenario",
+        "day",
+        "cycleIndex",
+        "phase",
+        "activeOrderSlot",
+        "remainingMp",
+        "remainingExcavations",
+        "turnOrderIndices",
+        "players",
+        "modifiedTiles",
+        "units",
+        "flares",
+        "teamPools",
+        "artilleryFiredTeams",
+        "wreckageRecovered",
+        "hasWreckageHex",
+        "woundedTokens",
+        "pendingWoundedPlacementTeams",
+        "truceActive",
+        "gameOver",
+        "gameOverReason",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/savedGames/{saveId}": {
+      "schema": { "$ref": "#/entities/SavedGame" },
+      "description": "Per-user cloud saved game slots for Entrenched."
+    }
+  }
+}

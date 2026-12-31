@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Jagged blast ejecta outer rim -->
+    <path
+        android:fillColor="#9B8469"
+        android:strokeColor="#3A2D22"
+        android:strokeWidth="1.1"
+        android:pathData="M24,7 L29,9.5 L35.5,9.5 L38,15 L41.5,20.5 L39.5,26.5 L40,33 L34.5,36.5 L29.5,40.5 L23.5,39 L17,40.5 L13,36 L8,32.5 L9,26 L7,20 L11.5,15 L14,9.5 L19.5,9 Z" />
+    <!-- Mid concave earth crater slope -->
+    <path
+        android:fillColor="#594635"
+        android:pathData="M24,11.5 A12.8,12.4 0 1,1 23.99,11.5 Z" />
+    <!-- Deep shadowed crater pit -->
+    <path
+        android:fillColor="#241B14"
+        android:pathData="M24.8,16.5 A8.2,7.8 0 1,1 24.79,16.5 Z" />
+    <!-- Muddy rainwater sheen inside crater bottom -->
+    <path
+        android:fillColor="#3A332D"
+        android:pathData="M25.2,20.5 A4.4,3.8 0 1,1 25.19,20.5 Z" />
+    <!-- Sunlit upper-left crater lip highlight -->
+    <path
+        android:strokeColor="#CBB79C"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M13.5,22 C13.8,15.5 18.5,12 25.5,12.2" />
+</vector>
