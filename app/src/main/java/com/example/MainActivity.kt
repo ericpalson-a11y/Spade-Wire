@@ -36,8 +36,10 @@ import com.example.ui.screens.TerrainEditorScreen
 import com.example.ui.screens.TitleScreen
 import com.example.ui.theme.EntrenchedTheme
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.auth
 import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.flow.flowOf
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -56,9 +58,13 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun EntrenchedRoot() {
-    val auth = remember { Firebase.auth }
-    val currentUser by remember(auth) { auth.authStateFlow() }
-        .collectAsStateWithLifecycle(initialValue = auth.currentUser)
+    val rootContext = LocalContext.current
+    val auth = remember(rootContext) {
+        if (FirebaseApp.getApps(rootContext).isNotEmpty()) Firebase.auth else null
+    }
+    val currentUser by remember(auth) {
+        auth?.authStateFlow() ?: flowOf(null)
+    }.collectAsStateWithLifecycle(initialValue = auth?.currentUser)
     var isPlaytestGuest by rememberSaveable { mutableStateOf(true) }
     val updateCoordinator = rememberAppUpdateCoordinator()
 
