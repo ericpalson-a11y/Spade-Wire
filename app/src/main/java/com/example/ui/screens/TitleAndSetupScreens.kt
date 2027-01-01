@@ -1,6 +1,5 @@
 package com.example.ui.screens
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -25,6 +24,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -64,8 +64,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.res.stringResource
-import com.example.BuildConfig
 import com.example.R
 import com.example.data.SavedGameSlot
 import com.example.game.EditorBrush
@@ -77,6 +75,9 @@ import com.example.game.ScenarioType
 import com.example.game.SetupConfig
 import com.example.game.StagingAlignment
 import com.example.game.TerrainType
+import com.example.platform.AppPlatform
+import com.example.platform.BackHandler
+import com.example.platform.stringResource
 import com.example.ui.components.BoardCameraState
 import com.example.ui.components.DieFaceIcon
 import com.example.ui.components.FieldManualDialog
@@ -188,15 +189,17 @@ fun TitleScreen(
                         color = ParchmentMuted
                     )
                 }
-                IconButton(
-                    onClick = onSignOutOrSignIn,
-                    modifier = Modifier.testTag("sign_out_button")
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.Logout,
-                        contentDescription = stringResource(R.string.sign_out_desc),
-                        tint = ParchmentMid
-                    )
+                if (AppPlatform.supportsAccounts) {
+                    IconButton(
+                        onClick = onSignOutOrSignIn,
+                        modifier = Modifier.testTag("sign_out_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.Logout,
+                            contentDescription = stringResource(R.string.sign_out_desc),
+                            tint = ParchmentMid
+                        )
+                    }
                 }
             }
         }
@@ -204,8 +207,8 @@ fun TitleScreen(
         Column(
             modifier = Modifier
                 .align(Alignment.Center)
-                .fillMaxWidth()
                 .widthIn(max = 520.dp)
+                .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 24.dp, vertical = 28.dp),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -382,24 +385,26 @@ fun TitleScreen(
                 Text("OFFICIAL FIELD MANUAL", style = MaterialTheme.typography.labelLarge, color = ParchmentLight)
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            if (AppPlatform.supportsAppUpdates) {
+                Spacer(modifier = Modifier.height(10.dp))
 
-            OutlinedButton(
-                onClick = onCheckForUpdates,
-                shape = RoundedCornerShape(12.dp),
-                border = BorderStroke(1.dp, WalnutBorder),
-                contentPadding = PaddingValues(vertical = 14.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("title_check_updates_button")
-            ) {
-                Icon(Icons.Default.SystemUpdate, contentDescription = null, tint = BrassBright)
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = "CHECK FOR UPDATES (v${BuildConfig.VERSION_NAME})",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = ParchmentMid
-                )
+                OutlinedButton(
+                    onClick = onCheckForUpdates,
+                    shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, WalnutBorder),
+                    contentPadding = PaddingValues(vertical = 14.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("title_check_updates_button")
+                ) {
+                    Icon(Icons.Default.SystemUpdate, contentDescription = null, tint = BrassBright)
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = "CHECK FOR UPDATES (v${AppPlatform.versionName})",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = ParchmentMid
+                    )
+                }
             }
         }
     }
@@ -549,6 +554,8 @@ fun SetupScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
+                .wrapContentWidth()
+                .widthIn(max = 720.dp)
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {

@@ -1,7 +1,5 @@
 package com.example.ui.components
 
-import android.graphics.Paint
-import android.graphics.Typeface
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -35,8 +33,8 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
-import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.testTag
@@ -53,6 +51,9 @@ import com.example.game.RulesEngine
 import com.example.game.ScenarioType
 import com.example.game.TerrainType
 import com.example.game.UnitPiece
+import com.example.platform.CanvasTextFont
+import com.example.platform.CanvasTextPaint
+import com.example.platform.drawCenteredText
 import com.example.ui.theme.BrassBright
 import com.example.ui.theme.BrassGold
 import com.example.ui.theme.CrimsonAlert
@@ -97,6 +98,15 @@ class BoardCameraState {
     fun reset() {
         scale = 1.0f
         pan = Offset.Zero
+    }
+
+    /** Zooms while keeping the point at [fromCenter] (relative to the canvas centre) in place. */
+    fun zoomAround(fromCenter: Offset, factor: Float, canvasSize: IntSize) {
+        val newScale = (scale * factor).coerceIn(0.85f, 3.8f)
+        val maxPan = min(canvasSize.width, canvasSize.height) * 0.55f * newScale
+        val nextPan = fromCenter - (fromCenter - pan) * (newScale / scale)
+        scale = newScale
+        pan = Offset(nextPan.x.coerceIn(-maxPan, maxPan), nextPan.y.coerceIn(-maxPan, maxPan))
     }
 }
 
@@ -383,10 +393,7 @@ fun HexBoardCanvas(
     }
 
     val labelPaint = remember {
-        Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            textAlign = Paint.Align.CENTER
-            typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
-        }
+        CanvasTextPaint(CanvasTextFont.MONOSPACE_BOLD)
     }
 
     val backdropBrush = remember(isNightCycle) {
@@ -412,6 +419,20 @@ fun HexBoardCanvas(
                         nextPan.x.coerceIn(-maxPan, maxPan),
                         nextPan.y.coerceIn(-maxPan, maxPan)
                     )
+                }
+            }
+            .pointerInput(Unit) {
+                // Mouse wheel and trackpad zoom
+                awaitPointerEventScope {
+                    while (true) {
+                        val event = awaitPointerEvent()
+                        if (event.type != PointerEventType.Scroll) continue
+                        val change = event.changes.first()
+                        val factor = 1f - change.scrollDelta.y.coerceIn(-1f, 1f) * 0.12f
+                        val center = Offset(canvasSize.width / 2f, canvasSize.height / 2f)
+                        camera.zoomAround(change.position - center, factor, canvasSize)
+                        change.consume()
+                    }
                 }
             }
             .pointerInput(canvasSize, onHexTapped, onHexInspected) {
@@ -1001,7 +1022,7 @@ private fun DrawScope.drawWholeMapTexture(
 
 private fun computeBaseHexSize(width: Float, height: Float): Float {
     val maxByWidth = width / (19.6f * sqrt(3f))
-    val maxByHeight = height / 30.8f
+    val maxByHeight = height / 33.4f // leaves room for the corner dice
     return min(maxByWidth, maxByHeight).coerceAtLeast(6f)
 }
 
@@ -1291,7 +1312,7 @@ private fun DrawScope.drawUnitToken(
     painters: BoardSymbolPainters,
     pendingDamage: Int = 0,
     isGassed: Boolean = false,
-    labelPaint: Paint? = null
+    labelPaint: CanvasTextPaint? = null
 ) {
     if (unit.isSniper) {
         val r = hexSize * 0.68f
@@ -1453,7 +1474,7 @@ private fun DrawScope.drawArtilleryCrosshair(
     center: Offset,
     hexSize: Float,
     shellNum: Int,
-    paint: Paint,
+    paint: CanvasTextPaint,
     painters: BoardSymbolPainters,
     badgeLabel: String? = null
 ) {
@@ -1467,7 +1488,7 @@ private fun DrawScope.drawArtilleryCrosshair(
     )
 }
 
-private fun DrawScope.drawFireReticle(center: Offset, hexSize: Float, threshold: Int, paint: Paint) {
+private fun DrawScope.drawFireReticle(center: Offset, hexSize: Float, threshold: Int, paint: CanvasTextPaint) {
     drawHexOutline(center, hexSize * 0.92f, CrimsonAlert, (hexSize * 0.16f).coerceAtLeast(2.2f))
     val pillY = center.y - hexSize * 0.78f
     drawRoundRect(
@@ -1479,11 +1500,11 @@ private fun DrawScope.drawFireReticle(center: Offset, hexSize: Float, threshold:
     drawBadgeText(Offset(center.x, pillY), "$threshold+", hexSize * 0.48f, ParchmentLight, paint)
 }
 
-private fun DrawScope.drawBadgeText(center: Offset, text: String, textSizePx: Float, color: Color, paint: Paint) {
+private fun DrawScope.drawBadgeText(center: Offset, text: String, textSizePx: Float, color: Color, paint: CanvasTextPaint) {
     paint.textSize = textSizePx.coerceIn(11f, 30f)
     paint.color = color.toArgb()
-    val yOffset = (paint.descent() + paint.ascent()) / 2f
-    drawContext.canvas.nativeCanvas.drawText(text, center.x, center.y - yOffset, paint)
+    val yOffset = (paint.descent + paint.ascent) / 2f
+    drawCenteredText(text, center.x, center.y - yOffset, paint)
 }
 
 /**

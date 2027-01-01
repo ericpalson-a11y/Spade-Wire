@@ -1,21 +1,19 @@
 package com.example.ui.components
 
-import android.graphics.Bitmap
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.VectorPainter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.res.vectorResource
 import com.example.R
+import com.example.platform.argbImageBitmap
+import com.example.platform.vectorResource
 import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.random.Random
@@ -42,22 +40,22 @@ data class BoardSymbolPainters(
 
 @Composable
 fun rememberBoardSymbolPainters(): BoardSymbolPainters = BoardSymbolPainters(
-    mgNest = rememberVectorPainter(ImageVector.vectorResource(R.drawable.ic_sym_mg_nest)),
-    barbedWire = rememberVectorPainter(ImageVector.vectorResource(R.drawable.ic_sym_barbed_wire)),
-    minefield = rememberVectorPainter(ImageVector.vectorResource(R.drawable.ic_sym_minefield)),
-    ruins = rememberVectorPainter(ImageVector.vectorResource(R.drawable.ic_sym_ruins)),
-    greenThicket = rememberVectorPainter(ImageVector.vectorResource(R.drawable.ic_sym_green_thicket)),
-    blastedWoods = rememberVectorPainter(ImageVector.vectorResource(R.drawable.ic_sym_blasted_woods)),
-    shellHole = rememberVectorPainter(ImageVector.vectorResource(R.drawable.ic_sym_shell_hole)),
-    bridge = rememberVectorPainter(ImageVector.vectorResource(R.drawable.ic_sym_bridge)),
-    waterShallow = rememberVectorPainter(ImageVector.vectorResource(R.drawable.ic_sym_water_shallow)),
-    waterDeep = rememberVectorPainter(ImageVector.vectorResource(R.drawable.ic_sym_water_deep)),
-    sniper = rememberVectorPainter(ImageVector.vectorResource(R.drawable.ic_sym_sniper)),
-    wreckage = rememberVectorPainter(ImageVector.vectorResource(R.drawable.ic_sym_wreckage)),
-    wounded = rememberVectorPainter(ImageVector.vectorResource(R.drawable.ic_sym_wounded)),
-    flare = rememberVectorPainter(ImageVector.vectorResource(R.drawable.ic_sym_flare)),
-    artilleryTarget = rememberVectorPainter(ImageVector.vectorResource(R.drawable.ic_sym_artillery_target)),
-    strategicStar = rememberVectorPainter(ImageVector.vectorResource(R.drawable.ic_sym_strategic_star))
+    mgNest = rememberVectorPainter(vectorResource(R.drawable.ic_sym_mg_nest)),
+    barbedWire = rememberVectorPainter(vectorResource(R.drawable.ic_sym_barbed_wire)),
+    minefield = rememberVectorPainter(vectorResource(R.drawable.ic_sym_minefield)),
+    ruins = rememberVectorPainter(vectorResource(R.drawable.ic_sym_ruins)),
+    greenThicket = rememberVectorPainter(vectorResource(R.drawable.ic_sym_green_thicket)),
+    blastedWoods = rememberVectorPainter(vectorResource(R.drawable.ic_sym_blasted_woods)),
+    shellHole = rememberVectorPainter(vectorResource(R.drawable.ic_sym_shell_hole)),
+    bridge = rememberVectorPainter(vectorResource(R.drawable.ic_sym_bridge)),
+    waterShallow = rememberVectorPainter(vectorResource(R.drawable.ic_sym_water_shallow)),
+    waterDeep = rememberVectorPainter(vectorResource(R.drawable.ic_sym_water_deep)),
+    sniper = rememberVectorPainter(vectorResource(R.drawable.ic_sym_sniper)),
+    wreckage = rememberVectorPainter(vectorResource(R.drawable.ic_sym_wreckage)),
+    wounded = rememberVectorPainter(vectorResource(R.drawable.ic_sym_wounded)),
+    flare = rememberVectorPainter(vectorResource(R.drawable.ic_sym_flare)),
+    artilleryTarget = rememberVectorPainter(vectorResource(R.drawable.ic_sym_artillery_target)),
+    strategicStar = rememberVectorPainter(vectorResource(R.drawable.ic_sym_strategic_star))
 )
 
 fun DrawScope.drawCenteredVector(
@@ -111,18 +109,9 @@ data class WholeMapGroundTextures(
  *   a cohesive non-repeating speckled ground finish with zero hex-by-hex repetition.
  */
 object UndisturbedSoilTextureCache {
-    @Volatile
-    private var cached: WholeMapGroundTextures? = null
+    private val textures by lazy { generateWholeMapTextures(sizePx = 1024) }
 
-    fun getOrCreate(): WholeMapGroundTextures {
-        cached?.let { return it }
-        synchronized(this) {
-            cached?.let { return it }
-            val generated = generateWholeMapTextures(sizePx = 1024)
-            cached = generated
-            return generated
-        }
-    }
+    fun getOrCreate(): WholeMapGroundTextures = textures
 
     private fun generateWholeMapTextures(sizePx: Int): WholeMapGroundTextures {
         val rng = Random(19161918L)
@@ -283,11 +272,9 @@ object UndisturbedSoilTextureCache {
             soilPixels[idx] = (0xFF shl 24) or (nr shl 16) or (ng shl 8) or nb
         }
 
-        val soilBitmap = Bitmap.createBitmap(soilPixels, sizePx, sizePx, Bitmap.Config.ARGB_8888)
-        val speckleBitmap = Bitmap.createBitmap(specklePixels, sizePx, sizePx, Bitmap.Config.ARGB_8888)
         return WholeMapGroundTextures(
-            undisturbedSoil = soilBitmap.asImageBitmap(),
-            darkSpeckleOverlay = speckleBitmap.asImageBitmap()
+            undisturbedSoil = argbImageBitmap(soilPixels, sizePx, sizePx),
+            darkSpeckleOverlay = argbImageBitmap(specklePixels, sizePx, sizePx)
         )
     }
 }

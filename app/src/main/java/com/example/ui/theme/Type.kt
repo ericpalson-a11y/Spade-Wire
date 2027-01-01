@@ -2,30 +2,30 @@ package com.example.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.example.R
+import com.example.platform.resourceFont
 
 val OswaldFontFamily = FontFamily(
-    Font(R.font.oswald, FontWeight.Normal),
-    Font(R.font.oswald, FontWeight.Medium),
-    Font(R.font.oswald, FontWeight.SemiBold),
-    Font(R.font.oswald, FontWeight.Bold)
+    resourceFont(R.font.oswald, FontWeight.Normal),
+    resourceFont(R.font.oswald, FontWeight.Medium),
+    resourceFont(R.font.oswald, FontWeight.SemiBold),
+    resourceFont(R.font.oswald, FontWeight.Bold)
 )
 
 val LoraFontFamily = FontFamily(
-    Font(R.font.lora, FontWeight.Normal),
-    Font(R.font.lora, FontWeight.Medium),
-    Font(R.font.lora, FontWeight.SemiBold),
-    Font(R.font.lora, FontWeight.Bold)
+    resourceFont(R.font.lora, FontWeight.Normal),
+    resourceFont(R.font.lora, FontWeight.Medium),
+    resourceFont(R.font.lora, FontWeight.SemiBold),
+    resourceFont(R.font.lora, FontWeight.Bold)
 )
 
 val JetBrainsMonoFontFamily = FontFamily(
-    Font(R.font.jetbrains_mono, FontWeight.Normal),
-    Font(R.font.jetbrains_mono, FontWeight.Medium),
-    Font(R.font.jetbrains_mono, FontWeight.Bold)
+    resourceFont(R.font.jetbrains_mono, FontWeight.Normal),
+    resourceFont(R.font.jetbrains_mono, FontWeight.Medium),
+    resourceFont(R.font.jetbrains_mono, FontWeight.Bold)
 )
 
 val Typography = Typography(

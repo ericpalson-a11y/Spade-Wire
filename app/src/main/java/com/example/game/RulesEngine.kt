@@ -4,7 +4,6 @@ import com.example.ui.theme.FactionCrimson
 import com.example.ui.theme.FactionForest
 import com.example.ui.theme.FactionHorizon
 import com.example.ui.theme.FactionOchre
-import java.util.PriorityQueue
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
@@ -528,7 +527,7 @@ object RulesEngine {
 
         val firstHexTax = if (state.hasScenario(ScenarioType.SPANISH_FLU) && !unit.isSniper && unit.id !in state.movedUnitIdsThisPhase) 1 else 0
         val dist = mutableMapOf<HexCoord, Int>()
-        val pq = PriorityQueue<Pair<HexCoord, Int>>(compareBy { it.second })
+        val pq = MinHeap<Pair<HexCoord, Int>>(compareBy { it.second })
         dist[start] = 0
         pq.add(start to 0)
 
@@ -557,7 +556,7 @@ object RulesEngine {
         val firstHexTax = if (state.hasScenario(ScenarioType.SPANISH_FLU) && !unit.isSniper && unit.id !in state.movedUnitIdsThisPhase) 1 else 0
         val dist = mutableMapOf(start to 0)
         val prev = mutableMapOf<HexCoord, HexCoord>()
-        val pq = PriorityQueue<Pair<HexCoord, Int>>(compareBy { it.second })
+        val pq = MinHeap<Pair<HexCoord, Int>>(compareBy { it.second })
         pq.add(start to 0)
 
         while (pq.isNotEmpty()) {
