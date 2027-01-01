@@ -1,13 +1,12 @@
 package com.example.game
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.SavedGameRepository
 import com.example.data.SavedGameSlot
-import com.google.firebase.Timestamp
-import com.google.firebase.firestore.FirebaseFirestoreException
-import java.util.Date
+import com.example.platform.logWarning
+import com.example.platform.saveTimeNow
+import com.example.platform.storageErrorOrNull
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -106,12 +105,10 @@ class EntrenchedViewModel(
             .observeSavedGames(currentUserId)
             .map<List<SavedGameSlot>, SavedGamesUiState> { SavedGamesUiState.Success(it) }
             .catch { error ->
-                val firestoreError = generateSequence(error) { it.cause }
-                    .filterIsInstance<FirebaseFirestoreException>()
-                    .firstOrNull()
-                if (firestoreError == null && error is CancellationException) throw error
-                val rootError = firestoreError ?: error
-                Log.w(TAG, "Error observing saved games", rootError)
+                val storageError = error.storageErrorOrNull()
+                if (storageError == null && error is CancellationException) throw error
+                val rootError = storageError ?: error
+                logWarning(TAG, "Error observing saved games", rootError)
                 emit(SavedGamesUiState.Error(rootError.message ?: "Unable to load saved operations."))
             }
             .stateIn(
@@ -177,7 +174,7 @@ class EntrenchedViewModel(
             val vpA = scores.getOrNull(0)?.totalVp ?: 0
             val vpB = scores.getOrNull(1)?.totalVp ?: 0
             val summary = "Day ${game.day} · ${game.currentCycleSlot.fullLabel} · ${game.phase.shortTitle} · A $vpA VP vs B $vpB VP"
-            val now = Timestamp(Date())
+            val now = saveTimeNow()
             val slotId = targetId ?: "local_${nextLocalSaveSeq++}"
             val existingCreatedAt = localPlaytestSaves.value.firstOrNull { it.slot.id == slotId }?.slot?.createdAt ?: now
             val newSlot = SavedGameSlot(
@@ -230,7 +227,7 @@ class EntrenchedViewModel(
                 },
                 onFailure = { err ->
                     _uiState.update { it.copy(isSavingOrLoading = false) }
-                    showStatusBanner("Save failed: ${err.localizedMessage ?: "Check connection"}")
+                    showStatusBanner("Save failed: ${err.message ?: "Check connection"}")
                 }
             )
         }
@@ -295,7 +292,7 @@ class EntrenchedViewModel(
                 },
                 onFailure = { err ->
                     _uiState.update { it.copy(isSavingOrLoading = false) }
-                    showStatusBanner("Load failed: ${err.localizedMessage ?: "Unable to restore"}")
+                    showStatusBanner("Load failed: ${err.message ?: "Unable to restore"}")
                 }
             )
         }
@@ -324,7 +321,7 @@ class EntrenchedViewModel(
                     showStatusBanner("Deleted saved operation \"${slot.title}\".")
                 },
                 onFailure = { err ->
-                    showStatusBanner("Delete failed: ${err.localizedMessage ?: "Error"}")
+                    showStatusBanner("Delete failed: ${err.message ?: "Error"}")
                 }
             )
         }

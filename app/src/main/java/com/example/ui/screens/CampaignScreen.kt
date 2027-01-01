@@ -1,6 +1,5 @@
 package com.example.ui.screens
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -55,7 +54,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -68,6 +66,10 @@ import com.example.game.ScenarioType
 import com.example.game.SectorId
 import com.example.game.SectorOwner
 import com.example.game.StagingAlignment
+import com.example.platform.BackHandler
+import com.example.platform.CanvasTextFont
+import com.example.platform.CanvasTextPaint
+import com.example.platform.drawCenteredText
 import com.example.ui.theme.BrassBright
 import com.example.ui.theme.BrassContainer
 import com.example.ui.theme.BrassGold
@@ -209,8 +211,8 @@ fun CampaignScreen(
                 color = WalnutSurface,
                 border = BorderStroke(1.2.dp, WalnutBorder),
                 modifier = Modifier
-                    .fillMaxWidth()
                     .widthIn(max = 560.dp)
+                    .fillMaxWidth()
             ) {
                 Column(
                     modifier = Modifier.padding(14.dp),
@@ -277,8 +279,8 @@ fun CampaignScreen(
                     color = WalnutElevated,
                     border = BorderStroke(1.2.dp, BrassGold.copy(alpha = 0.7f)),
                     modifier = Modifier
-                        .fillMaxWidth()
                         .widthIn(max = 560.dp)
+                        .fillMaxWidth()
                 ) {
                     Column(
                         modifier = Modifier.padding(14.dp),
@@ -366,8 +368,8 @@ fun CampaignScreen(
                 color = Color(0xFF231C15),
                 border = BorderStroke(1.5.dp, BrassGold.copy(alpha = 0.7f)),
                 modifier = Modifier
-                    .fillMaxWidth()
                     .widthIn(max = 520.dp)
+                    .fillMaxWidth()
             ) {
                 Column(
                     modifier = Modifier.padding(12.dp),
@@ -426,8 +428,8 @@ fun CampaignScreen(
                 color = WalnutSurface,
                 border = BorderStroke(1.dp, WalnutBorder),
                 modifier = Modifier
-                    .fillMaxWidth()
                     .widthIn(max = 560.dp)
+                    .fillMaxWidth()
             ) {
                 Column(
                     modifier = Modifier.padding(14.dp),
@@ -465,17 +467,10 @@ private fun SevenSectorOverMap(
     modifier: Modifier = Modifier
 ) {
     val labelPaint = remember {
-        android.graphics.Paint().apply {
-            isAntiAlias = true
-            textAlign = android.graphics.Paint.Align.CENTER
-            isFakeBoldText = true
-        }
+        CanvasTextPaint(CanvasTextFont.SANS_BOLD)
     }
     val subPaint = remember {
-        android.graphics.Paint().apply {
-            isAntiAlias = true
-            textAlign = android.graphics.Paint.Align.CENTER
-        }
+        CanvasTextPaint(CanvasTextFont.SANS)
     }
 
     Box(
@@ -580,13 +575,13 @@ private fun SevenSectorOverMap(
                     else -> 0xFF231A12.toInt()
                 }
 
-                drawContext.canvas.nativeCanvas.drawText(
+                drawCenteredText(
                     titleText,
                     center.x,
                     center.y - hexR * 0.04f,
                     labelPaint
                 )
-                drawContext.canvas.nativeCanvas.drawText(
+                drawCenteredText(
                     statusText,
                     center.x,
                     center.y + hexR * 0.24f,

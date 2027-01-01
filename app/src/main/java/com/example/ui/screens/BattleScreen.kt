@@ -1,6 +1,5 @@
 package com.example.ui.screens
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -23,6 +22,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -62,7 +62,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -78,6 +77,8 @@ import com.example.game.RulesEngine
 import com.example.game.ScenarioType
 import com.example.game.TerrainType
 import com.example.game.TurnPhase
+import com.example.platform.BackHandler
+import com.example.platform.stringResource
 import com.example.ui.components.ArmisticeConfirmDialog
 import com.example.ui.components.BoardCameraState
 import com.example.ui.components.CombatLogDialog
@@ -221,7 +222,9 @@ fun BattleScreen(
             // Top floating tactical status & dice roll banner
             Column(
                 modifier = Modifier
-                    .align(Alignment.TopCenter)
+                    // On wide windows, stay in the corner so the far staging edge is not covered.
+                    .align(Alignment.TopStart)
+                    .widthIn(max = 480.dp)
                     .fillMaxWidth()
                     .padding(horizontal = 10.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)

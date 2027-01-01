@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1510">
+  <meta name="description" content="A tactical game of Western Front trench warfare, playable in your browser.">
+  <title>Spade &amp; Wire</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <style>
+    html, body { margin: 0; height: 100%; background: #1a1510; overflow: hidden; overscroll-behavior: none; }
+    #game { position: fixed; inset: 0; }
+    #loading {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      padding: 24px; text-align: center; color: #d9c9a8; font: 18px/1.5 Georgia, serif;
+    }
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="loading" role="status">Loading Spade &amp; Wire…</div>
+  <noscript>Spade &amp; Wire needs JavaScript to run.</noscript>
+  <script>
+    // WebAssembly garbage collection is the newest browser feature the game needs.
+    const gcModule = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 95, 1, 120, 0]);
+    const status = document.getElementById('loading');
+    if (typeof WebAssembly !== 'object' || !WebAssembly.validate(gcModule)) {
+      status.textContent = 'This browser is too old to run Spade & Wire. Please update it, or use a current version of Chrome, Edge, Firefox or Safari.';
+    } else {
+      const script = document.createElement('script');
+      script.src = 'spadeandwire.js';
+      script.onerror = () => { status.textContent = 'The game could not be downloaded. Check your connection and reload the page.'; };
+      document.body.appendChild(script);
+    }
+  </script>
+</body>
+</html>
